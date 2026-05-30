@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Support — VitalView</title>
+  <meta name="description" content="Get help with VitalView. FAQs, contact, and troubleshooting." />
+  <link rel="canonical" href="https://vitalview.app/support" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #07070f; --bg2: #0d0d1c;
+      --accent1: #7c3aed; --accent2: #06b6d4; --green: #10b981;
+      --text: #f1f5f9; --muted: #94a3b8; --faint: #475569;
+      --card: rgba(255,255,255,0.04); --border: rgba(255,255,255,0.08);
+    }
+    body { background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased; }
+    nav {
+      position: sticky; top: 0; z-index: 100; padding: 18px 0;
+      background: rgba(7,7,15,0.8); backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; max-width: 800px; margin: 0 auto; padding: 0 24px; }
+    .logo { display: flex; align-items: center; gap: 10px; font-size: 20px; font-weight: 700; color: var(--text); text-decoration: none; }
+    .logo-icon { width: 32px; height: 32px; border-radius: 8px; background: linear-gradient(135deg, var(--accent1), var(--accent2)); display: flex; align-items: center; justify-content: center; font-size: 16px; }
+    .back-link { color: var(--muted); text-decoration: none; font-size: 14px; display: flex; align-items: center; gap: 6px; transition: color .2s; }
+    .back-link:hover { color: var(--text); }
+    main { max-width: 800px; margin: 0 auto; padding: 80px 24px 120px; }
+    .page-label { font-size: 12px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--accent2); margin-bottom: 12px; }
+    h1 { font-size: clamp(32px, 5vw, 52px); font-weight: 800; letter-spacing: -1.5px; line-height: 1.1; margin-bottom: 12px; }
+    .subtitle { font-size: 18px; color: var(--muted); margin-bottom: 60px; line-height: 1.6; }
+
+    /* Contact card */
+    .contact-card {
+      background: linear-gradient(135deg, rgba(124,58,237,.12), rgba(6,182,212,.06));
+      border: 1px solid rgba(124,58,237,.25); border-radius: 20px;
+      padding: 36px; margin-bottom: 64px;
+      display: flex; gap: 24px; align-items: flex-start;
+    }
+    .contact-icon { font-size: 36px; flex-shrink: 0; }
+    .contact-card h2 { font-size: 20px; font-weight: 700; margin-bottom: 8px; }
+    .contact-card p { font-size: 15px; color: var(--muted); line-height: 1.6; margin-bottom: 20px; }
+    .btn-contact {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: linear-gradient(135deg, var(--accent1), var(--accent2));
+      color: #fff; text-decoration: none; border-radius: 50px;
+      padding: 12px 24px; font-size: 14px; font-weight: 700;
+      transition: opacity .2s;
+    }
+    .btn-contact:hover { opacity: .85; }
+
+    /* FAQ */
+    .faq-label { font-size: 12px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--accent2); margin-bottom: 24px; }
+    .faq-list { display: flex; flex-direction: column; gap: 2px; }
+    details {
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+      overflow: hidden; transition: border-color .2s;
+    }
+    details[open] { border-color: rgba(124,58,237,.3); }
+    summary {
+      padding: 22px 24px; font-size: 16px; font-weight: 600; cursor: pointer;
+      list-style: none; display: flex; justify-content: space-between; align-items: center;
+      gap: 16px;
+    }
+    summary::-webkit-details-marker { display: none; }
+    .summary-icon { font-size: 20px; color: var(--muted); flex-shrink: 0; transition: transform .2s; }
+    details[open] .summary-icon { transform: rotate(45deg); color: var(--accent2); }
+    .faq-body { padding: 0 24px 22px; font-size: 15px; color: var(--muted); line-height: 1.7; }
+    .faq-body p { margin-bottom: 10px; }
+    .faq-body p:last-child { margin-bottom: 0; }
+    .faq-body a { color: var(--accent2); text-decoration: none; }
+    .faq-body a:hover { text-decoration: underline; }
+
+    footer { border-top: 1px solid var(--border); padding: 40px 24px; text-align: center; }
+    footer p { font-size: 13px; color: var(--faint); margin: 0; }
+    footer a { color: var(--faint); margin: 0 12px; }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="nav-inner">
+      <a href="/" class="logo"><img src="assets/icon.png" alt="VitalView" style="width:32px;height:32px;border-radius:8px;object-fit:cover;"> VitalView</a>
+      <a href="/" class="back-link">← Back to home</a>
+    </div>
+  </nav>
+
+  <main>
+    <div class="page-label">Help</div>
+    <h1>Support</h1>
+    <p class="subtitle">Can't find what you're looking for? We're happy to help.</p>
+
+    <div class="contact-card">
+      <div class="contact-icon">✉️</div>
+      <div>
+        <h2>Contact us</h2>
+        <p>Send us an email and we'll get back to you as soon as possible — usually within one business day.</p>
+        <a href="mailto:app.ludyem@gmail.com" class="btn-contact">app.ludyem@gmail.com</a>
+      </div>
+    </div>
+
+    <div class="faq-label">Frequently asked questions</div>
+    <div class="faq-list">
+
+      <details>
+        <summary>Is VitalView really free?<span class="summary-icon">+</span></summary>
+        <div class="faq-body">
+          <p>Yes. Three health metrics with full widget support, daily goals, streaks, mood journal, and achievements are free forever — no credit card, no account, no time limit.</p>
+          <p>VitalView Pro unlocks all 22+ metrics, AI chat, pattern discovery, 7-day forecasts, Vital Score, guided programs, and CSV export. Pro includes a 14-day free trial.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>Why can't VitalView see my health data?<span class="summary-icon">+</span></summary>
+        <div class="faq-body">
+          <p>VitalView reads data from Apple Health. If a metric isn't showing, check that you've granted permission: go to <strong>iOS Settings → Health → Data Access &amp; Devices → VitalView</strong> and enable the metrics you want.</p>
+          <p>Some metrics (like HRV and blood oxygen) require an Apple Watch and may not appear if your watch hasn't collected that data recently.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>How do I add a widget to my home screen?<span class="summary-icon">+</span></summary>
+        <div class="faq-body">
+          <p>Long-press any empty area of your home screen until icons start jiggling. Tap the <strong>+</strong> button in the top-left corner, search for <strong>VitalView</strong>, choose a size, and tap <strong>Add Widget</strong>. Then tap the widget to choose which metric to display.</p>
+          <p>For lock screen widgets, long-press your lock screen and tap <strong>Customise</strong>.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>My widget isn't updating. What do I do?<span class="summary-icon">+</span></summary>
+        <div class="faq-body">
+          <p>Widgets update automatically every 15 minutes and whenever you open VitalView. If a widget seems stale, open the app and pull down to refresh — this forces a widget reload.</p>
+          <p>Make sure VitalView has <strong>Background App Refresh</strong> enabled: iOS Settings → General → Background App Refresh → VitalView.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>Is my health data sent to the cloud?<span class="summary-icon">+</span></summary>
+        <div class="faq-body">
+          <p>No. Your health data never leaves your iPhone. VitalView reads directly from Apple Health and all processing happens on-device. The AI features use Apple Intelligence — they run locally with no network connection required.</p>
+          <p>Goals and streaks can optionally sync across your own devices via iCloud, which is end-to-end encrypted by Apple. See our <a href="privacy.html">Privacy Policy</a> for full details.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>How do I cancel my Pro subscription?<span class="summary-icon">+</span></summary>
+        <div class="faq-body">
+          <p>Subscriptions are managed by Apple. To cancel: go to <strong>iOS Settings → [Your Name] → Subscriptions → VitalView</strong> and tap <strong>Cancel Subscription</strong>. You'll keep Pro access until the end of your current billing period.</p>
+          <p>For refund requests, contact Apple Support at <a href="https://reportaproblem.apple.com" target="_blank" rel="noopener">reportaproblem.apple.com</a>.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>What is Vital Score?<span class="summary-icon">+</span></summary>
+        <div class="faq-body">
+          <p>Vital Score is a daily 0–100 recovery readiness score calculated from your HRV, sleep duration and quality, and resting heart rate — all measured by your Apple Watch. A higher score means you're well-recovered; a lower score suggests you may benefit from lighter activity or more rest.</p>
+          <p>Vital Score is a VitalView Pro feature and requires an Apple Watch with health tracking enabled.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>The AI insight says "not enough data". Why?<span class="summary-icon">+</span></summary>
+        <div class="faq-body">
+          <p>The on-device AI needs at least a few days of health data to generate meaningful insights. Make sure Apple Health has been collecting data (steps, sleep, heart rate) for at least 3–5 days with VitalView's permissions granted.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>How do I restore my Pro purchase on a new iPhone?<span class="summary-icon">+</span></summary>
+        <div class="faq-body">
+          <p>Sign in with the same Apple ID you used to purchase Pro. Open VitalView, go to <strong>Settings → Restore Purchases</strong>. Your Pro subscription or lifetime purchase will be restored automatically.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>Does VitalView support Apple Watch?<span class="summary-icon">+</span></summary>
+        <div class="faq-body">
+          <p>VitalView includes a watchOS companion app that mirrors your key metrics on your wrist. Apple Watch is optional — VitalView works with iPhone only, but certain metrics (HRV, blood oxygen, wrist temperature, Vital Score) require an Apple Watch to collect the underlying data.</p>
+        </div>
+      </details>
+
+    </div>
+  </main>
+
+  <footer>
+    <p>
+      <a href="/">Home</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+      <a href="mailto:app.ludyem@gmail.com">app.ludyem@gmail.com</a>
+    </p>
+    <p style="margin-top:12px;">© 2026 Ludyem AS. All rights reserved.</p>
+  </footer>
+</body>
+</html>

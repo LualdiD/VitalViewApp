@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VitalView — Apple Health Widgets & AI Insights</title>
+  <meta name="description" content="Turn your Apple Health data into live widgets, AI insights, and daily goals. 22+ metrics. On-device AI. Free to download — no account ever." />
+  <meta property="og:title" content="VitalView — Apple Health Widgets & AI Insights" />
+  <meta property="og:description" content="Live health widgets for your home screen, lock screen, and StandBy. On-device AI. 22+ metrics. Free to download." />
+  <meta property="og:image" content="https://vitalview.app/og.png" />
+  <meta property="og:url" content="https://vitalview.app" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="canonical" href="https://vitalview.app" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:        #07070f;
+      --bg2:       #0b0f0e;
+      --accent1:   #0f9e8c;
+      --accent2:   #8c59d9;
+      --green:     #26b373;
+      --teal:      #33b8c7;
+      --text:      #f1f5f9;
+      --muted:     #94a3b8;
+      --faint:     #475569;
+      --card:      rgba(255,255,255,0.04);
+      --border:    rgba(255,255,255,0.08);
+      --radius:    16px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* ── Gradient orbs ── */
+    .orb {
+      position: fixed; border-radius: 50%;
+      filter: blur(130px); opacity: 0.15;
+      pointer-events: none; z-index: 0;
+    }
+    .orb-1 { width: 700px; height: 700px; background: var(--accent1); top: -250px; left: -150px; }
+    .orb-2 { width: 550px; height: 550px; background: var(--accent2); top: 400px; right: -180px; }
+    .orb-3 { width: 450px; height: 450px; background: var(--green);   bottom: 0; left: 25%; }
+
+    /* ── Layout ── */
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; position: relative; z-index: 1; }
+    section { padding: 100px 0; }
+
+    /* ── Nav ── */
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      padding: 16px 0;
+      background: rgba(7,7,15,0.75);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      max-width: 1100px; margin: 0 auto; padding: 0 24px;
+    }
+    .logo {
+      display: flex; align-items: center; gap: 10px;
+      font-size: 20px; font-weight: 700; color: var(--text);
+      text-decoration: none;
+    }
+    .logo img {
+      width: 32px; height: 32px; border-radius: 8px;
+      object-fit: cover;
+    }
+    .nav-links { display: flex; align-items: center; gap: 32px; }
+    .nav-links a {
+      color: var(--muted); text-decoration: none; font-size: 15px;
+      transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--text); }
+    .btn-nav {
+      background: linear-gradient(135deg, var(--accent1), var(--accent2));
+      color: #fff; border: none; border-radius: 50px;
+      padding: 9px 22px; font-size: 14px; font-weight: 600;
+      cursor: pointer; text-decoration: none; transition: opacity .2s;
+    }
+    .btn-nav:hover { opacity: .85; }
+    @media (max-width: 640px) { .nav-links { display: none; } }
+
+    /* ── Hero ── */
+    #hero { padding: 140px 0 100px; text-align: center; }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(15,158,140,.12); border: 1px solid rgba(15,158,140,.3);
+      border-radius: 50px; padding: 6px 16px; font-size: 13px;
+      color: #5de0d0; margin-bottom: 32px; font-weight: 500;
+    }
+    .hero-badge-dot { width: 6px; height: 6px; background: #5de0d0; border-radius: 50%; }
+    h1 {
+      font-size: clamp(44px, 7vw, 82px);
+      font-weight: 800; line-height: 1.06; letter-spacing: -2.5px;
+      margin-bottom: 24px;
+    }
+    .grad {
+      background: linear-gradient(135deg, #5de0d0, #b39af0);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero-sub {
+      font-size: clamp(17px, 2.5vw, 21px); color: var(--muted);
+      max-width: 600px; margin: 0 auto 44px; line-height: 1.65;
+    }
+    .hero-actions { display: flex; align-items: center; justify-content: center; gap: 16px; flex-wrap: wrap; }
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: linear-gradient(135deg, var(--accent1), var(--accent2));
+      color: #fff; text-decoration: none; border-radius: 50px;
+      padding: 16px 32px; font-size: 16px; font-weight: 700;
+      box-shadow: 0 0 48px rgba(15,158,140,.35);
+      transition: transform .2s, box-shadow .2s;
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 0 64px rgba(15,158,140,.55); }
+    .btn-secondary {
+      display: inline-flex; align-items: center; gap: 8px;
+      color: var(--muted); text-decoration: none;
+      font-size: 15px; font-weight: 500; transition: color .2s;
+    }
+    .btn-secondary:hover { color: var(--text); }
+
+    /* ── Stats bar ── */
+    .stats-bar {
+      display: flex; align-items: stretch;
+      flex-wrap: wrap;
+      margin-top: 80px;
+      background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+      overflow: hidden;
+    }
+    .stat-item {
+      flex: 1; min-width: 160px;
+      padding: 28px 20px; text-align: center;
+      border-right: 1px solid var(--border);
+    }
+    .stat-item:last-child { border-right: none; }
+    @media (max-width: 640px) {
+      .stat-item { border-right: none; border-bottom: 1px solid var(--border); }
+      .stat-item:last-child { border-bottom: none; }
+    }
+    .stat-num {
+      font-size: 34px; font-weight: 800;
+      background: linear-gradient(135deg, #5de0d0, #b39af0);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .stat-label { font-size: 13px; color: var(--muted); margin-top: 4px; }
+
+    /* ── Section headings ── */
+    .section-label {
+      font-size: 12px; font-weight: 700; letter-spacing: 2px;
+      text-transform: uppercase; color: var(--accent1);
+      margin-bottom: 12px;
+    }
+    .section-title {
+      font-size: clamp(30px, 4vw, 50px); font-weight: 800;
+      letter-spacing: -1.5px; line-height: 1.1; margin-bottom: 16px;
+    }
+    .section-sub { font-size: 18px; color: var(--muted); max-width: 560px; line-height: 1.65; }
+    .text-center { text-align: center; }
+    .text-center .section-sub { margin: 0 auto; }
+
+    /* ── Features ── */
+    #features { background: var(--bg2); }
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px; margin-top: 64px;
+    }
+    .feature-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 32px;
+      transition: border-color .3s, transform .3s;
+    }
+    .feature-card:hover { border-color: rgba(15,158,140,.4); transform: translateY(-4px); }
+    .feature-icon {
+      width: 48px; height: 48px; border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 22px; margin-bottom: 20px;
+    }
+    .fi-teal   { background: rgba(15,158,140,.2); }
+    .fi-purple { background: rgba(140,89,217,.2); }
+    .fi-green  { background: rgba(38,179,115,.2); }
+    .fi-amber  { background: rgba(242,166,51,.2); }
+    .fi-rose   { background: rgba(235,77,102,.2); }
+    .fi-indigo { background: rgba(88,86,214,.2); }
+    .feature-card h3 { font-size: 19px; font-weight: 700; margin-bottom: 10px; }
+    .feature-card p  { font-size: 15px; color: var(--muted); line-height: 1.65; }
+
+    /* ── Widgets text section (no fake mockups) ── */
+    #widgets { }
+    .widgets-layout {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 80px;
+      align-items: center; margin-top: 64px;
+    }
+    @media (max-width: 768px) { .widgets-layout { grid-template-columns: 1fr; gap: 48px; } }
+    .widget-feature-list { list-style: none; display: flex; flex-direction: column; gap: 16px; }
+    .widget-feature-list li {
+      display: flex; align-items: flex-start; gap: 12px;
+      font-size: 16px; line-height: 1.5; color: var(--muted);
+    }
+    .wfl-icon {
+      width: 36px; height: 36px; border-radius: 10px; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center; font-size: 16px;
+      background: rgba(15,158,140,.12);
+    }
+    .widget-feature-list li strong { color: var(--text); display: block; margin-bottom: 2px; font-size: 15px; }
+    .widget-feature-list li span   { font-size: 14px; }
+
+    /* ── Widget surfaces visual ── */
+    .surfaces-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 14px;
+    }
+    .surface-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 14px; padding: 22px;
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .surface-icon { font-size: 26px; }
+    .surface-name { font-size: 14px; font-weight: 700; }
+    .surface-desc { font-size: 13px; color: var(--muted); line-height: 1.5; }
+
+    /* ── Metrics ── */
+    #metrics { background: var(--bg2); }
+    .metrics-chips {
+      display: flex; flex-wrap: wrap; gap: 10px; margin-top: 48px;
+    }
+    .chip {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 50px; padding: 8px 16px;
+      font-size: 14px; color: var(--muted);
+      display: flex; align-items: center; gap: 7px;
+      transition: border-color .2s, color .2s;
+    }
+    .chip:hover { border-color: rgba(15,158,140,.4); color: var(--text); }
+    .chip-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+
+    /* DS metric colours */
+    .c-steps    { background: #0f9e8c; }
+    .c-sleep    { background: #594da6; }
+    .c-water    { background: #2e8dd9; }
+    .c-cal      { background: #f27340; }
+    .c-ex       { background: #33c78d; }
+    .c-stand    { background: #f24d8c; }
+    .c-mind     { background: #738de6; }
+    .c-dist     { background: #8c59d9; }
+    .c-flights  { background: #d98033; }
+    .c-rhr      { background: #eb4d66; }
+    .c-hrv      { background: #a64d8c; }
+    .c-oxy      { background: #4d8cd9; }
+    .c-whr      { background: #e67388; }
+    .c-cardio   { background: #f25973; }
+    .c-weight   { background: #738c73; }
+    .c-fat      { background: #b38c66; }
+    .c-resp     { background: #33b8c7; }
+    .c-temp     { background: #f29e38; }
+    .c-mood     { background: #9473e0; }
+    .c-vital    { background: #26b373; }
+    .c-glucose  { background: #d92e47; }
+    .c-bp       { background: #c0264d; }
+
+    /* ── AI Section ── */
+    #ai {
+      background: linear-gradient(160deg, #0a0f0e 0%, #070f12 100%);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .ai-layout {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 80px;
+      align-items: center;
+    }
+    @media (max-width: 768px) { .ai-layout { grid-template-columns: 1fr; gap: 48px; } }
+    .ai-card {
+      background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.1);
+      border-radius: var(--radius); overflow: hidden;
+    }
+    .ai-card-header {
+      padding: 16px 20px; border-bottom: 1px solid rgba(255,255,255,.06);
+      display: flex; align-items: center; gap: 10px;
+      font-size: 13px; color: var(--muted);
+    }
+    .ai-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); box-shadow: 0 0 8px var(--green); }
+    .ai-messages { padding: 20px; display: flex; flex-direction: column; gap: 14px; }
+    .msg { max-width: 86%; padding: 12px 16px; border-radius: 16px; font-size: 14px; line-height: 1.6; }
+    .msg-user {
+      background: linear-gradient(135deg, var(--accent1), var(--accent2));
+      color: #fff; align-self: flex-end; border-bottom-right-radius: 4px;
+    }
+    .msg-ai {
+      background: rgba(255,255,255,.07); color: var(--text);
+      align-self: flex-start; border-bottom-left-radius: 4px;
+    }
+    .ai-features { display: flex; flex-direction: column; gap: 28px; }
+    .ai-feature { display: flex; gap: 16px; }
+    .ai-feature-icon {
+      width: 42px; height: 42px; border-radius: 11px; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center; font-size: 18px;
+      background: rgba(15,158,140,.14); margin-top: 2px;
+    }
+    .ai-feature h4 { font-size: 16px; font-weight: 700; margin-bottom: 5px; }
+    .ai-feature p  { font-size: 14px; color: var(--muted); line-height: 1.65; }
+
+    /* ── Privacy ── */
+    #privacy { background: var(--bg2); }
+    .privacy-layout {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 80px;
+      align-items: center;
+    }
+    @media (max-width: 768px) { .privacy-layout { grid-template-columns: 1fr; gap: 48px; } }
+    .privacy-points { display: flex; flex-direction: column; gap: 22px; margin-top: 40px; }
+    .privacy-point { display: flex; gap: 16px; }
+    .privacy-icon { font-size: 22px; flex-shrink: 0; margin-top: 2px; }
+    .privacy-point h4 { font-size: 16px; font-weight: 700; margin-bottom: 4px; }
+    .privacy-point p  { font-size: 14px; color: var(--muted); line-height: 1.65; }
+    .privacy-badge-wrap { display: flex; flex-direction: column; gap: 20px; align-items: center; justify-content: center; }
+    .privacy-big-badge {
+      background: var(--card); border: 1px solid var(--border); border-radius: 24px;
+      padding: 52px 40px; text-align: center; width: 100%; max-width: 340px;
+    }
+    .shield-icon { font-size: 68px; margin-bottom: 18px; }
+    .privacy-big-badge h3 { font-size: 22px; font-weight: 800; margin-bottom: 10px; }
+    .privacy-big-badge p  { font-size: 14px; color: var(--muted); line-height: 1.65; }
+    .privacy-big-badge a  { color: var(--accent1); text-decoration: none; font-size: 14px; margin-top: 16px; display: block; }
+
+    /* ── CTA ── */
+    #cta { text-align: center; }
+    .cta-card {
+      background: linear-gradient(160deg, rgba(15,158,140,.12), rgba(140,89,217,.07));
+      border: 1px solid rgba(15,158,140,.28); border-radius: 32px;
+      padding: 88px 40px;
+    }
+    .cta-card h2 {
+      font-size: clamp(32px, 5vw, 58px); font-weight: 800;
+      letter-spacing: -1.5px; margin-bottom: 16px;
+    }
+    .cta-card p { font-size: 18px; color: var(--muted); margin-bottom: 44px; }
+    .cta-note { font-size: 13px; color: var(--faint); margin-top: 22px; }
+
+    /* ── Footer ── */
+    footer {
+      border-top: 1px solid var(--border); padding: 44px 0;
+    }
+    .footer-inner {
+      max-width: 1100px; margin: 0 auto; padding: 0 24px;
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 20px;
+    }
+    .footer-logo {
+      display: flex; align-items: center; gap: 8px;
+      font-size: 16px; font-weight: 700; color: var(--muted); text-decoration: none;
+    }
+    .footer-logo img { width: 22px; height: 22px; border-radius: 5px; }
+    .footer-links { display: flex; gap: 24px; }
+    .footer-links a { color: var(--faint); text-decoration: none; font-size: 14px; transition: color .2s; }
+    .footer-links a:hover { color: var(--muted); }
+    .footer-copy { font-size: 13px; color: var(--faint); }
+  </style>
+</head>
+<body>
+
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+
+  <!-- Nav -->
+  <nav>
+    <div class="nav-inner">
+      <a href="/" class="logo">
+        <img src="assets/icon.png" alt="VitalView icon" />
+        VitalView
+      </a>
+      <div class="nav-links">
+        <a href="#features">Features</a>
+        <a href="#metrics">Metrics</a>
+        <a href="#ai">AI</a>
+        <a href="privacy.html">Privacy</a>
+      </div>
+      <a href="https://apps.apple.com/app/id6772708337" class="btn-nav" target="_blank" rel="noopener">
+        Download Free
+      </a>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section id="hero">
+    <div class="container">
+      <div class="hero-badge">
+        <span class="hero-badge-dot"></span>
+        Apple Intelligence · On-Device AI · No Account Ever
+      </div>
+      <h1>Your health data,<br><span class="grad">finally visible.</span></h1>
+      <p class="hero-sub">
+        Turn your Apple Health data into live widgets, AI insights, and daily goals.
+        22+ metrics on your home screen, lock screen, and StandBy — no tapping required.
+      </p>
+      <div class="hero-actions">
+        <a href="https://apps.apple.com/app/id6772708337" class="btn-primary" target="_blank" rel="noopener">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+          Download on App Store
+        </a>
+        <a href="#features" class="btn-secondary">
+          See features
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+
+      <div class="stats-bar">
+        <div class="stat-item"><div class="stat-num">22+</div><div class="stat-label">Health metrics</div></div>
+        <div class="stat-item"><div class="stat-num">10+</div><div class="stat-label">Widget types</div></div>
+        <div class="stat-item"><div class="stat-num">12</div><div class="stat-label">Languages</div></div>
+        <div class="stat-item"><div class="stat-num">0</div><div class="stat-label">Accounts required</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section id="features">
+    <div class="container">
+      <div class="text-center">
+        <div class="section-label">Features</div>
+        <h2 class="section-title">Everything your health data deserves</h2>
+        <p class="section-sub">Built for people who already use Apple Health — VitalView makes that data actually work for you.</p>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon fi-teal">📱</div>
+          <h3>Widgets Everywhere</h3>
+          <p>Home screen, lock screen, StandBy display. Small, medium, large, and accessory sizes. Your data, always in sight — no app launch needed.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon fi-purple">🤖</div>
+          <h3>On-Device AI</h3>
+          <p>Daily insights powered by Apple Intelligence — no cloud, no account, no data leaving your iPhone. Ask questions, get honest answers grounded in your real numbers.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon fi-green">🎯</div>
+          <h3>Goals & Streaks</h3>
+          <p>Set daily targets for any metric. Watch your progress ring fill. Build streaks you genuinely want to protect — with a smart nudge when you're close to breaking one.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon fi-amber">⚡</div>
+          <h3>Vital Score</h3>
+          <p>A daily 0–100 recovery readiness score built from your HRV, sleep, and resting heart rate. Know how much you have in the tank before the day begins.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon fi-rose">🔍</div>
+          <h3>Pattern Discovery</h3>
+          <p>VitalView automatically finds hidden correlations between your metrics. Less sleep → fewer steps tomorrow? Higher activity → lower resting heart rate? Now you'll know.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon fi-indigo">📓</div>
+          <h3>Journal & Context</h3>
+          <p>Tag your days — travel, sick, training, stress — and log your mood. VitalView weaves that context into AI insights so the advice fits your actual life.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Widgets -->
+  <section id="widgets">
+    <div class="container">
+      <div class="widgets-layout">
+        <div>
+          <div class="section-label">Widgets</div>
+          <h2 class="section-title">Six sizes.<br>Every surface.</h2>
+          <p class="section-sub" style="margin-bottom: 40px;">Mix and match 22+ metrics across home screen, lock screen, and StandBy. Your dashboard, arranged the way you think.</p>
+          <ul class="widget-feature-list">
+            <li>
+              <div class="wfl-icon">🏠</div>
+              <div><strong>Home screen</strong><span>Small, medium, and large — any metric, any position.</span></div>
+            </li>
+            <li>
+              <div class="wfl-icon">🔒</div>
+              <div><strong>Lock screen &amp; StandBy</strong><span>Accessory circular, rectangular, and inline families.</span></div>
+            </li>
+            <li>
+              <div class="wfl-icon">🏝️</div>
+              <div><strong>Live Activity</strong><span>Daily goal progress updates live in the Dynamic Island.</span></div>
+            </li>
+            <li>
+              <div class="wfl-icon">💧</div>
+              <div><strong>Quick-log water</strong><span>Log hydration directly from the widget — no app launch.</span></div>
+            </li>
+            <li>
+              <div class="wfl-icon">📊</div>
+              <div><strong>Specialised widgets</strong><span>Vital Score, sleep stages, weekly trend, streaks, energy balance.</span></div>
+            </li>
+          </ul>
+        </div>
+        <div class="surfaces-grid">
+          <div class="surface-card">
+            <div class="surface-icon">🏠</div>
+            <div class="surface-name">Home Screen</div>
+            <div class="surface-desc">Small · Medium · Large</div>
+          </div>
+          <div class="surface-card">
+            <div class="surface-icon">🔒</div>
+            <div class="surface-name">Lock Screen</div>
+            <div class="surface-desc">Circular · Rectangular · Inline</div>
+          </div>
+          <div class="surface-card">
+            <div class="surface-icon">🌙</div>
+            <div class="surface-name">StandBy</div>
+            <div class="surface-desc">Full-screen night display</div>
+          </div>
+          <div class="surface-card">
+            <div class="surface-icon">🏝️</div>
+            <div class="surface-name">Dynamic Island</div>
+            <div class="surface-desc">Live Activity goal tracking</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Metrics -->
+  <section id="metrics">
+    <div class="container">
+      <div class="text-center">
+        <div class="section-label">Metrics</div>
+        <h2 class="section-title">22+ health metrics,<br>one beautiful dashboard</h2>
+        <p class="section-sub">No manual entry. No extra devices. VitalView reads directly from Apple Health — the data is already there.</p>
+      </div>
+      <div class="metrics-chips">
+        <div class="chip"><span class="chip-dot c-steps"></span>Steps</div>
+        <div class="chip"><span class="chip-dot c-sleep"></span>Sleep</div>
+        <div class="chip"><span class="chip-dot c-water"></span>Hydration</div>
+        <div class="chip"><span class="chip-dot c-cal"></span>Active Calories</div>
+        <div class="chip"><span class="chip-dot c-ex"></span>Exercise Minutes</div>
+        <div class="chip"><span class="chip-dot c-dist"></span>Distance</div>
+        <div class="chip"><span class="chip-dot c-flights"></span>Flights Climbed</div>
+        <div class="chip"><span class="chip-dot c-rhr"></span>Resting Heart Rate</div>
+        <div class="chip"><span class="chip-dot c-hrv"></span>HRV</div>
+        <div class="chip"><span class="chip-dot c-oxy"></span>Blood Oxygen</div>
+        <div class="chip"><span class="chip-dot c-whr"></span>Walking Heart Rate</div>
+        <div class="chip"><span class="chip-dot c-stand"></span>Stand Hours</div>
+        <div class="chip"><span class="chip-dot c-mind"></span>Mindful Minutes</div>
+        <div class="chip"><span class="chip-dot c-weight"></span>Weight</div>
+        <div class="chip"><span class="chip-dot c-fat"></span>Body Fat</div>
+        <div class="chip"><span class="chip-dot c-cardio"></span>Cardio Fitness (VO₂ max)</div>
+        <div class="chip"><span class="chip-dot c-resp"></span>Respiratory Rate</div>
+        <div class="chip"><span class="chip-dot c-temp"></span>Wrist Temperature</div>
+        <div class="chip"><span class="chip-dot c-mood"></span>Mood</div>
+        <div class="chip"><span class="chip-dot c-vital"></span>Vital Score</div>
+        <div class="chip"><span class="chip-dot c-glucose"></span>Blood Glucose</div>
+        <div class="chip"><span class="chip-dot c-bp"></span>Blood Pressure</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AI -->
+  <section id="ai">
+    <div class="container">
+      <div class="ai-layout">
+        <div>
+          <div class="section-label">Apple Intelligence</div>
+          <h2 class="section-title">AI that knows<br>your actual data</h2>
+          <p class="section-sub" style="margin-bottom: 40px;">Powered by Apple Intelligence — runs entirely on your iPhone. No cloud. No account. No data ever leaves your device.</p>
+          <div class="ai-features">
+            <div class="ai-feature">
+              <div class="ai-feature-icon">💡</div>
+              <div>
+                <h4>Daily Insight</h4>
+                <p>Every morning, a plain-language summary of your health numbers — what changed, what matters, and what to watch.</p>
+              </div>
+            </div>
+            <div class="ai-feature">
+              <div class="ai-feature-icon">💬</div>
+              <div>
+                <h4>Ask Anything</h4>
+                <p>Chat with your data directly. "Why was my HRV low this week?" Honest answers from your real numbers, not generic tips.</p>
+              </div>
+            </div>
+            <div class="ai-feature">
+              <div class="ai-feature-icon">🔗</div>
+              <div>
+                <h4>Pattern Discovery</h4>
+                <p>Automatically surfaces correlations between metrics. Less sleep → fewer steps the next day? Higher activity → lower resting heart rate? Now you'll know.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="ai-card">
+            <div class="ai-card-header">
+              <div class="ai-dot"></div>
+              Ask VitalView · On-Device AI
+            </div>
+            <div class="ai-messages">
+              <div class="msg msg-user">Why has my HRV been dropping this week?</div>
+              <div class="msg msg-ai">Your HRV dropped from 64 ms on Monday to 51 ms today — a 20% decline. Looking at your data, you averaged 5h 48m of sleep over the last 4 nights (vs. your 7h 10m baseline) and logged "stress" tags on 3 of those days. Low sleep and elevated stress consistently precede HRV dips in your history. A full night's sleep tonight should help recover it by tomorrow.</div>
+              <div class="msg msg-user">What time should I work out today?</div>
+              <div class="msg msg-ai">Your Vital Score is 71 this morning — decent but below your 84 average. Based on your patterns, afternoon sessions (3–5 PM) correlate with better next-day recovery for you. I'd keep intensity moderate today.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Privacy -->
+  <section id="privacy">
+    <div class="container">
+      <div class="privacy-layout">
+        <div>
+          <div class="section-label">Privacy</div>
+          <h2 class="section-title">Your data never<br>leaves your iPhone.</h2>
+          <p class="section-sub" style="margin-bottom: 0;">We mean this literally — not as a marketing line.</p>
+          <div class="privacy-points">
+            <div class="privacy-point">
+              <div class="privacy-icon">🔒</div>
+              <div>
+                <h4>Zero cloud processing</h4>
+                <p>The AI runs on-device via Apple Intelligence. Your health numbers are never sent to any server — ours or anyone else's.</p>
+              </div>
+            </div>
+            <div class="privacy-point">
+              <div class="privacy-icon">🚫</div>
+              <div>
+                <h4>No account, no sign-in</h4>
+                <p>VitalView requires no account and no email. It works entirely offline if you choose.</p>
+              </div>
+            </div>
+            <div class="privacy-point">
+              <div class="privacy-icon">📵</div>
+              <div>
+                <h4>No tracking, no ads</h4>
+                <p>We don't track you. We don't sell your data. Revenue comes from Pro subscriptions only.</p>
+              </div>
+            </div>
+            <div class="privacy-point">
+              <div class="privacy-icon">🍎</div>
+              <div>
+                <h4>Built on Apple Health</h4>
+                <p>Data lives in the Health app, secured by iOS. VitalView reads it — it never stores your raw health data independently.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="privacy-badge-wrap">
+          <div class="privacy-big-badge">
+            <div class="shield-icon">🛡️</div>
+            <h3>Privacy First</h3>
+            <p>On-device processing. No account. No tracking. No ads. Your health data is yours.</p>
+            <a href="privacy.html">Read our Privacy Policy →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section id="cta">
+    <div class="container">
+      <div class="cta-card">
+        <h2>Start seeing your<br><span class="grad">health clearly.</span></h2>
+        <p>Free to download. No account required. Your data stays on your iPhone.</p>
+        <a href="https://apps.apple.com/app/id6772708337" class="btn-primary" style="display:inline-flex;" target="_blank" rel="noopener">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+          Download on App Store — Free
+        </a>
+        <p class="cta-note">iOS 26+ · Apple Watch optional · No account needed</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-inner">
+      <a href="/" class="footer-logo">
+        <img src="assets/icon.png" alt="VitalView" />
+        VitalView
+      </a>
+      <div class="footer-links">
+        <a href="#features">Features</a>
+        <a href="#metrics">Metrics</a>
+        <a href="#ai">AI</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="support.html">Support</a>
+        <a href="https://apps.apple.com/app/id6772708337" target="_blank" rel="noopener">App Store</a>
+      </div>
+      <p class="footer-copy">© 2026 Ludyem AS</p>
+    </div>
+  </footer>
+
+</body>
+</html>
